@@ -2,6 +2,22 @@ import { useState } from "react";
 import { InputAdd } from "./components/inputAdd";
 import { TodoItem } from "./components/TodoItem";
 import { List } from "./components/List";
+import { TodoAPI } from "./shared/services/api/TodoAPI";
+
+TodoAPI.getAll().then(data => console.log('1', data));
+
+TodoAPI.create({ label: 'Fazer almoço', complete:false });
+TodoAPI.create({ label: 'Fazer lanche', complete: false});
+
+TodoAPI.getAll().then(data => console.log('2', data));
+
+TodoAPI.updateById('1', { label: 'Fazer janta', complete: false});
+
+TodoAPI.getAll().then(data => console.log('3', data));
+
+TodoAPI.deleteById('1');
+
+TodoAPI.getAll().then(data => console.log('4', data));
 
 export function App() {
   const [list, setList] = useState([
@@ -52,4 +68,4 @@ export function App() {
   );
 }
 
-/* Essa função do terminal npm add miragejs instala a lib mirage, ele fica na devDependencies do package.json, essa é um lib que op que colocarmos dentro, ele não pra nossa pasta de desenvolvimento, quer dizer que o que está nessa não vai ser mandado para o nosso projeto. Ela só vai estar no ambiente de dessenvolvimento, mas não vai pra produção. */
+/* Com o miraje ele só vai para o ambiente de dessenvolvimento, mas não vai pra produção. */
