@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { InputAdd } from "./components/inputAdd";
 import { TodoItem } from "./components/TodoItem";
 import { List } from "./components/List";
 import { TodoAPI } from "./shared/services/api/TodoAPI";
 
+/*
 TodoAPI.getAll().then(data => console.log('1', data));
 
 TodoAPI.create({ label: 'Fazer almoço', complete:false });
@@ -19,6 +20,8 @@ TodoAPI.deleteById('1');
 
 TodoAPI.getAll().then(data => console.log('4', data));
 
+*/
+
 export function App() {
   const [list, setList] = useState([
     { id: "1", label: "Fazer café", complete: false },
@@ -26,6 +29,11 @@ export function App() {
     { id: "3", label: "Fazer almoço", complete: false },
     { id: "4", label: "Fazer o jantar", complete: false },
   ]);
+  
+  useEffect(() => {
+    TodoAPI.getAll()
+      .then(data => setList(data));
+  }, []);
 
   const handleAdd = (value: string) => {
     setList([
