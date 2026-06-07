@@ -26,3 +26,5 @@ export const InputAdd = (props: InputAddProps) => {
     </div>
   );
 };
+
+/* Tudo no React é compoente, uma página é um compoente, uma aplicação é um compoente, dentro dele tudo é compoente, é compoentizar. */
