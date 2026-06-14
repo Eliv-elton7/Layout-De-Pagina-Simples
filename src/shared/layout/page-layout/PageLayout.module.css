@@ -1,0 +1,20 @@
+/* Aqui fica obvio que vamos estilizar */
+
+.PageLayoutContainer {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.PageContent {
+    width: 100%;
+    max-width: 800px;
+    background-color: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 20px 6px rgba(0, 0, 0, 0.1a);
+}
+
+.PageTitle {
+    margin-top: 0;
+}

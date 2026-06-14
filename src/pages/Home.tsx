@@ -4,6 +4,7 @@ import { InputAdd } from "../components/inputAdd";
 import { TodoItem } from "../components/TodoItem";
 import { List } from "../components/List";
 import { TodoAPI, type ITodo } from "../shared/services/api/TodoAPI";
+import { PageLayout } from "../shared/layout/page-layout/PageLayout";
 
 export function Home() {
   const [list, setList] = useState<ITodo[]>([]);
@@ -36,7 +37,7 @@ export function Home() {
   };
 
   return (
-    <div>
+    <PageLayout title="Página Inicial">
       <InputAdd onAdd={handleAdd} />
 
       <List>
@@ -51,7 +52,7 @@ export function Home() {
           />
         ))}
       </List>
-    </div>
+    </PageLayout>
   );
 }
 

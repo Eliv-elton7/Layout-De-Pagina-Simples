@@ -10,9 +10,9 @@ export const AppLayout = ({ children }: React.PropsWithChildren) => {
         <a>Página Inicial</a>
         <a>Usuários</a>
       </div>
-      <hr className='layout-divider' />
-
-      {children}
+      <div className='children'>
+        {children}
+      </div>
     </div>
   );
 };
